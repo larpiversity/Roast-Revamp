@@ -17,8 +17,8 @@
   <div class="eyebrow"><span class="dot"></span> THE WEBSITE REALITY CHECK · WITH A LITTLE ATTITUDE</div>
   <h1>Your website.<br>Our <em>honest</em> opinion.</h1>
   <p>Get a brutally honest website review, find out what's confusing your customers, and see exactly what to improve. A little roast. A whole lot of revamp.</p>
-  <div class="urlbox"><input id="heroUrl" placeholder="Enter your website URL" value="yourbusiness.com"><button class="primary" onclick="startDemo()">Roast my site ↗</button></div>
-  <div class="tiny">No judgement. Okay, maybe a little. This preview uses sample demo data.</div>
+  <form class="urlbox" id="auditForm"><input id="heroUrl" type="url" placeholder="https://yourbusiness.com" required><button class="primary" id="auditButton" type="submit">Roast my site ↗</button></form>
+  <div class="tiny">Free first-pass scan of a public website. No account needed.</div>
  </div>
  <div class="heroart">
   <div class="orbit"></div>
@@ -56,11 +56,13 @@
   </div>
   <div class="results" id="results">
    <div class="resulttop"><div><small id="resultName">SUNNY SIDE LANDSCAPING</small><div style="font:600 16px 'Space Grotesk';margin-top:4px">Your roast is ready.</div></div><strong id="overall">38/100</strong></div>
-   <div class="roastquote" id="roastText">"Your homepage is making customers work harder than your actual landscaping crew."</div>
+   <div class="roastquote" id="roastText">Enter your website above to get a real first-pass review.</div>
    <div class="resultmetrics" id="metrics"></div>
+   <div id="auditFindings" style="margin:18px 0"></div>
+   <p id="auditDisclaimer" class="tiny"></p>
    <div class="paywall">
-    <div class="blurred"><h4>Your personalized revamp plan</h4><p>Here are the exact changes we'd make to turn more visitors into customers.</p><ul><li>Rewrite your homepage headline and subheading.</li><li>Move your primary quote button above the fold.</li><li>Add trust signals near your service descriptions.</li><li>Improve mobile spacing and navigation.</li></ul></div>
-    <div class="paywallcover"><b>Want the actual fix?</b><span>Unlock your full report, rewritten copy, and prioritized action plan.</span><button class="darkbtn" onclick="upgrade()">Unlock the full revamp →</button></div>
+    <div class="blurred"><h4>Your personalized revamp plan</h4><p>Turn the scan findings into a prioritized action plan.</p><ul><li>Understand the biggest issues first.</li><li>Get clearer homepage messaging.</li><li>Improve trust and calls to action.</li><li>Track improvements across scans.</li></ul></div>
+    <div class="paywallcover"><b>Want the complete revamp?</b><span>Pro is planned to include a deeper report, copy suggestions, and saved scans. These features are still being built.</span><button class="darkbtn" onclick="upgrade()">View Pro →</button></div>
    </div>
   </div>
  </div>
@@ -84,14 +86,32 @@
 <footer class="footer">© 2027 Roast & Revamp · Website audits and Pro features are still in development.</footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
-let roastIntensity = 65;
-function startDemo(){const v=document.getElementById('heroUrl').value.trim();if(!v){toast('Enter a website or business name first.');return;}document.getElementById('siteName').value=v.replace(/^https?:\/\//,'').replace(/\/.*$/,'');document.querySelector('#demo').scrollIntoView({behavior:'smooth'});setTimeout(runRoast,450)}
-function updateRoastLevel(value){roastIntensity=Number(value);const label=roastIntensity<25?'Kind but honest':roastIntensity<50?'A little spicy':roastIntensity<75?'Spicy':'Absolutely ruthless';document.getElementById('roastLevelLabel').textContent=`${label} · ${roastIntensity}%`;}
-function runRoast(){const name=document.getElementById('siteName').value.trim()||'Your business';const industry=document.getElementById('industry').value;const vibe=document.getElementById('vibe').value;const scores={rough:[38,[42,51,29,34]],messy:[31,[28,39,33,24]],okay:[68,[72,70,64,65]],great:[87,[88,90,82,86]]};let [base,vals]=scores[vibe];const intensity=roastIntensity/100;const total=Math.max(5,Math.min(99,Math.round(100-(100-base)*(.45+intensity*.55))));vals=vals.map(v=>Math.max(5,Math.min(99,Math.round(100-(100-v)*(.45+intensity*.55)))));const gentle={rough:`“${name} has a few things to tidy up. A clearer first impression would help visitors feel confident.”`,messy:`“${name} has a lot going on. Let's make the next step easier to spot.”`,okay:`“${name} is in a pretty good place. A little polish could make the experience feel more intentional.”`,great:`“${name} is looking good. We're in fine-tuning territory now.”`};const spicy={rough:`“${name} has potential. Its website, however, appears to have taken an extended vacation.”`,messy:`“${name} makes ${industry.toLowerCase()} look complicated. Visitors shouldn't need a map and a snack break to figure out what to click.”`,okay:`“${name} is doing alright. But ‘alright’ isn't exactly a conversion strategy.”`,great:`“Honestly? ${name} is looking pretty good. We're nitpicking now—but there's still room to polish.”`};const savage={rough:`“${name}'s website is giving ‘we'll update it next weekend’... and that weekend was three years ago.”`,messy:`“${name} has turned a simple website visit into an escape room. The customers are not here for puzzles.”`,okay:`“${name} is one decent redesign away from being impressive. Right now it's leaving money on the table in a very polite way.”`,great:`“We tried to find something to roast. The website fought back. Still, there are a few pixels we would put on notice.”`};const set=roastIntensity<25?gentle:roastIntensity<70?spicy:savage;document.getElementById('resultName').textContent=name.toUpperCase();document.getElementById('overall').textContent=total+'/100';document.getElementById('roastText').textContent=set[vibe];const labels=['Design','Clarity','Trust','Conversion'];document.getElementById('metrics').innerHTML=labels.map((l,i)=>`<div class="metric" style="--i:${i}"><small>${l}</small><b>${vals[i]}</b></div>`).join('');const r=document.getElementById('results');r.classList.remove('show');void r.offsetWidth;r.classList.add('show');r.scrollIntoView({behavior:'smooth',block:'nearest'});}
-function toggleTheme(){const dark=document.body.classList.toggle('dark-mode');document.getElementById('themeIcon').textContent=dark?'☀':'☾';const b=document.getElementById('themeToggle');b.setAttribute('aria-label',dark?'Switch to light mode':'Switch to dark mode');b.title=dark?'Switch to light mode':'Switch to dark mode';try{localStorage.setItem('rr-theme',dark?'dark':'light')}catch(e){}}
 function upgrade(){window.location.href='checkout.html'}
+function toggleTheme(){const dark=document.body.classList.toggle('dark-mode');document.getElementById('themeIcon').textContent=dark?'☀':'☾';const b=document.getElementById('themeToggle');b.setAttribute('aria-label',dark?'Switch to light mode':'Switch to dark mode');b.title=dark?'Switch to light mode':'Switch to dark mode';try{localStorage.setItem('rr-theme',dark?'dark':'light')}catch(e){}}
 function toast(t){const el=document.getElementById('toast');el.textContent=t;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2600)}
-(function(){try{if(localStorage.getItem('rr-theme')==='dark'){document.body.classList.add('dark-mode');document.getElementById('themeIcon').textContent='☀';document.getElementById('themeToggle').setAttribute('aria-label','Switch to light mode');}}catch(e){}const items=document.querySelectorAll('.section,.heroart,.reportcard,.feature,.pricecard');items.forEach(el=>el.classList.add('reveal'));if('IntersectionObserver' in window){const io=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');io.unobserve(entry.target)}}),{threshold:.08});items.forEach(el=>io.observe(el))}else{items.forEach(el=>el.classList.add('visible'))}})();
+const form=document.getElementById('auditForm'),button=document.getElementById('auditButton');
+form.addEventListener('submit',async e=>{
+ e.preventDefault();const input=document.getElementById('heroUrl');let site=input.value.trim();
+ if(!/^https?:\/\//i.test(site))site='https://'+site;
+ button.disabled=true;button.textContent='Scanning website…';
+ const results=document.getElementById('results');results.classList.remove('show');
+ try{
+  const response=await fetch('/api/audit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url:site})});
+  const data=await response.json();if(!response.ok)throw new Error(data.error||'Scan failed.');
+  document.getElementById('resultName').textContent=(data.title||new URL(data.url).hostname).toUpperCase();
+  document.getElementById('overall').textContent=data.overall+'/100';
+  document.getElementById('roastText').textContent=data.findings.length?data.findings[0].title+' — '+data.findings[0].detail:'Nice work. Our first-pass checks did not find major issues in the page HTML.';
+  document.getElementById('metrics').innerHTML=data.checks.map(c=>'<div class="metric"><small>'+escapeHtml(c.name)+'</small><b>'+c.score+'</b></div>').join('');
+  const findings=data.findings.map(f=>'<div class="issue"><i>'+(f.severity==='urgent'?'!':'✳')+'</i><div><b>'+escapeHtml(f.title)+'</b><small>'+escapeHtml(f.category)+' · '+escapeHtml(f.detail)+'</small></div></div>').join('');
+  const positives=data.positives.map(p=>'<div class="issue"><i>✓</i><div><b>'+escapeHtml(p)+'</b></div></div>').join('');
+  document.getElementById('auditFindings').innerHTML='<h4>What we found</h4>'+(findings||'<p>No obvious issues found in these checks.</p>')+(positives?'<h4 style="margin-top:18px">What is already working</h4>'+positives:'');
+  document.getElementById('auditDisclaimer').textContent=data.disclaimer;
+  results.classList.add('show');results.scrollIntoView({behavior:'smooth',block:'nearest'});
+ }catch(err){toast(err.message||'Could not scan that website.');}
+ finally{button.disabled=false;button.textContent='Roast my site ↗'}
+});
+function escapeHtml(value){return String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+(function(){try{if(localStorage.getItem('rr-theme')==='dark'){document.body.classList.add('dark-mode');document.getElementById('themeIcon').textContent='☀';document.getElementById('themeToggle').setAttribute('aria-label','Switch to light mode')}}catch(e){}const items=document.querySelectorAll('.section,.heroart,.reportcard,.feature,.pricecard');items.forEach(el=>el.classList.add('reveal'));if('IntersectionObserver' in window){const io=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');io.unobserve(entry.target)}}),{threshold:.08});items.forEach(el=>io.observe(el))}else{items.forEach(el=>el.classList.add('visible'))}})();
 </script>
 </body>
 </html>
