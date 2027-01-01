@@ -83,3 +83,20 @@ body:not(.dark-mode) .pricecard.pro li{color:#6d5e55}
 /* Accessible focus states */
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
+
+/* Dark-mode legibility for the Pro workspace preview */
+.dark-mode .demo .eyebrow{color:#ff9b80}
+.dark-mode .demo .copybox{background:#211b18;border-color:#514037;color:#f6eee8}
+.dark-mode .demo .copybox label{color:#e0b7a5}
+.dark-mode .demo .copybox p{color:#f6eee8}
+.dark-mode .demo .mini-pill{background:#482b23;color:#ffb39d}
+.dark-mode .demo .scoretext strong,.dark-mode .demo h3,.dark-mode .demo h4{color:#fff}
+.dark-mode .demo .issue{border-color:#514037}
+.dark-mode .demo .issue b{color:#fff}
+.dark-mode .demo .issue small{color:#d0beb2}
+.dark-mode .demo .tiny{color:#c7b8ad}
+.dark-mode .demo .metric{background:#29211d;border-color:#514037;color:#fff}
+.dark-mode .demo .metric small{color:#d0beb2}
+.dark-mode .demo .metric b{color:#fff}
+.dark-mode .demo a{color:#ffad96}
