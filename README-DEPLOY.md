@@ -17,3 +17,8 @@ Do not switch to Live until the full payment and entitlement flow is tested.
 ## Important limitation
 
 This implements creation of Stripe-hosted subscription Checkout Sessions only. It does not yet verify Stripe webhooks, create customer accounts, or grant/revoke Pro entitlements. Complete and test those before accepting real payments.
+
+
+## Git deployment trigger
+
+Cloudflare Workers Builds is connected to the `main` branch. Push a commit to `main` to trigger an automatic build and deployment.
