@@ -87,6 +87,8 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
 function upgrade(){window.location.href='checkout.html'}
+function updateRoastLevel(value){const el=document.getElementById('roastLevelLabel');if(el)el.textContent=(Number(value)<25?'Gentle':Number(value)<65?'Spicy':'Ruthless')+' · '+value+'%'}
+function runRoast(){toast('That panel is a sample playground. Enter a real website in the scanner above for an actual scan.')}
 function toggleTheme(){const dark=document.body.classList.toggle('dark-mode');document.getElementById('themeIcon').textContent=dark?'☀':'☾';const b=document.getElementById('themeToggle');b.setAttribute('aria-label',dark?'Switch to light mode':'Switch to dark mode');b.title=dark?'Switch to light mode':'Switch to dark mode';try{localStorage.setItem('rr-theme',dark?'dark':'light')}catch(e){}}
 function toast(t){const el=document.getElementById('toast');el.textContent=t;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2600)}
 const form=document.getElementById('auditForm'),button=document.getElementById('auditButton');
