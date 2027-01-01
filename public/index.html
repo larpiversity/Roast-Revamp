@@ -9,7 +9,7 @@
 <body>
 <header class="topbar">
   <div class="brand"><div class="brandmark">R</div> roast & revamp</div>
-  <nav class="nav"><a href="how-it-works.html">How it works</a><a href="demos.html">Both demos</a><a href="pricing.html">Pricing</a><a href="faq.html">FAQ</a><button class="navbtn" onclick="document.querySelector('#demo').scrollIntoView({behavior:'smooth'})">Try a roast ↗</button><button class="theme-toggle" id="themeToggle" aria-label="Switch to dark mode" title="Switch to dark mode" onclick="toggleTheme()"><span id="themeIcon">☾</span></button></nav>
+  <nav class="nav"><a href="how-it-works.html">How it works</a><a href="pricing.html">Pricing</a><a href="faq.html">FAQ</a><button class="navbtn" onclick="document.querySelector('#demo').scrollIntoView({behavior:'smooth'})">Try a roast ↗</button><button class="theme-toggle" id="themeToggle" aria-label="Switch to dark mode" title="Switch to dark mode" onclick="toggleTheme()"><span id="themeIcon">☾</span></button></nav>
 </header>
 <main>
 <section class="hero">
@@ -34,7 +34,7 @@
  </div>
 </section>
 <section class="section" id="demo">
- <div class="sectionhead"><div><div class="eyebrow">PLAY WITH THE PRODUCT</div><h2>A little roast. A genuinely useful fix.</h2><p>Run a real Free scan or compare the sample Free and Pro reports side by side. <a href="demos.html" style="color:var(--coral);font-weight:700">See both plan demos ↗</a></p></div></div>
+ <div class="sectionhead"><div><div class="eyebrow">PLAY WITH THE PRODUCT</div><h2>A little roast. A genuinely useful fix.</h2><p>Run a real first-pass scan, then preview the workspace a Pro member gets after subscribing.</p></div></div>
  <div class="demo">
   <div class="demohead"><h3>The roast room</h3><span>LIVE PLAYGROUND · SAMPLE RESULTS</span></div>
   <div class="demo-grid">
@@ -62,9 +62,40 @@
    <p id="auditDisclaimer" class="tiny"></p>
    <div class="paywall">
     <div class="blurred"><h4>Your personalized revamp plan</h4><p>Turn the scan findings into a prioritized action plan.</p><ul><li>Understand the biggest issues first.</li><li>Get clearer homepage messaging.</li><li>Improve trust and calls to action.</li><li>Track improvements across scans.</li></ul></div>
-    <div class="paywallcover"><b>Want the complete revamp?</b><span>Pro is planned to include a deeper report, copy suggestions, and saved scans. These features are still being built.</span><button class="darkbtn" onclick="upgrade()">View Pro →</button></div>
+    <div class="paywallcover"><b>Want the complete revamp?</b><span>Preview the Pro workspace below. The live subscription dashboard is still being built.</span><button class="darkbtn" onclick="upgrade()">View Pro →</button></div>
    </div>
   </div>
+ </div>
+</section>
+<section class="section" id="pro-preview">
+ <div class="sectionhead"><div><div class="eyebrow">THE $19/MONTH EXPERIENCE</div><h2>What happens after you go Pro.</h2><p>This is the product experience we’re building: a personal workspace for deeper audits, practical fixes, and tracking improvements over time.</p></div></div>
+ <div class="demo" style="padding:22px">
+  <div class="demohead"><h3>Your Revamp workspace</h3><span>PRO MEMBER PREVIEW · SAMPLE ACCOUNT</span></div>
+  <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin:18px 0">
+   <div><div class="eyebrow">WELCOME BACK</div><h3 style="font:700 23px 'Space Grotesk';margin:5px 0">Sunny Side Landscaping</h3><small style="color:var(--muted)">Your website improvement hub</small></div>
+   <span class="mini-pill">PRO PLAN · $19 / MONTH</span>
+  </div>
+  <div class="resultmetrics"><div class="metric"><small>Latest site score</small><b>58/100</b></div><div class="metric"><small>Pages reviewed</small><b>5 / 5</b></div><div class="metric"><small>Audits this month</small><b>2 / 10</b></div><div class="metric"><small>Open priorities</small><b>4</b></div></div>
+  <div class="demo-grid" style="margin-top:18px">
+   <div class="panel"><div class="eyebrow">LATEST FULL AUDIT</div><h3 style="margin:8px 0">sunny-side-landscaping.com</h3><div class="scoreline"><div class="score"><b>58</b></div><div class="scoretext"><strong>Good potential. A few things are holding it back.</strong><span>Sample scan · 5 pages reviewed</span></div></div>
+    <div class="issue"><i>1</i><div><b>Homepage · Make the offer clearer</b><small>Visitors need to know what you do and where you work.</small></div></div>
+    <div class="issue"><i>2</i><div><b>Services · Add specific details</b><small>Explain what each service includes and who it is for.</small></div></div>
+    <div class="issue"><i>3</i><div><b>Contact · Make the next step obvious</b><small>Put the quote request action where visitors can find it.</small></div></div>
+   </div>
+   <div class="panel"><div class="eyebrow">YOUR PRIORITY FIX</div><h3 style="margin:8px 0">Rewrite the homepage hero</h3>
+    <div class="copybox"><label>BEFORE · SAMPLE</label><p>Welcome to our website</p></div>
+    <div class="copybox"><label>PRO SUGGESTION</label><p>Thoughtful Landscaping for Beautiful Outdoor Spaces in Pella</p></div>
+    <div class="copybox"><label>SUPPORTING COPY</label><p>From seasonal cleanups to full landscape refreshes, get reliable outdoor care with a clear plan and straightforward communication.</p></div>
+    <div class="copybox"><label>CALL TO ACTION</label><p>Request a Free Estimate</p></div>
+   </div>
+  </div>
+  <div class="panel" style="margin-top:14px"><div class="eyebrow">YOUR SAVED REPORTS</div>
+   <div class="issue"><i>↗</i><div><b>Website baseline audit</b><small>Sample report · Dec 18 · Score 52/100</small></div><span class="mini-pill">OLDER</span></div>
+   <div class="issue"><i>↗</i><div><b>Latest 5-page audit</b><small>Sample report · Jan 1 · Score 58/100</small></div><span class="mini-pill">LATEST</span></div>
+   <p class="tiny" style="margin-top:12px">A Pro account is intended to save reports, compare scores over time, and keep your improvement plan in one place.</p>
+  </div>
+  <p class="tiny" style="margin-top:16px">This is an illustrative product preview, not a working member account. The current live scan is a first-pass HTML audit; multi-page crawling, saved reports, account access, and subscription entitlements are not live yet. We’ll only present these as included features once they’re implemented and tested.</p>
+  <a class="darkbtn" style="display:inline-block;text-decoration:none;margin-top:12px" href="pricing.html">See the $19 Pro plan →</a>
  </div>
 </section>
 <section class="section" id="how">
@@ -76,10 +107,10 @@
  </div>
 </section>
 <section class="section" id="pricing">
- <div class="sectionhead"><div><div class="eyebrow">SIMPLE, NO SURPRISES</div><h2>Get roasted. Leave with a game plan.</h2><p>Simple monthly pricing. Secure Stripe checkout is being connected; Pro features are still in development.</p></div></div>
+ <div class="sectionhead"><div><div class="eyebrow">SIMPLE, NO SURPRISES</div><h2>Get roasted. Leave with a game plan.</h2><p>Start with a free first-pass scan. Preview the Pro workspace before its full launch.</p></div></div>
  <div class="pricing">
   <div class="pricecard"><h3>THE ROAST</h3><div class="price">Free</div><ul><li>✓ Basic website score</li><li>✓ Score breakdown</li><li>✓ A few honest observations</li><li>✓ Preview of your revamp plan</li></ul><button onclick="document.querySelector('#demo').scrollIntoView({behavior:'smooth'})">Try the free roast</button></div>
-  <div class="pricecard pro"><span class="tag">PRO</span><h3>THE REVAMP</h3><div class="price">$19<span> / month · concept price</span></div><ul><li>✓ Full website audit report</li><li>✓ Personalized improvement plan</li><li>✓ Rewritten headlines and CTAs</li><li>✓ Multiple website scans</li><li>✓ Save and compare reports</li></ul><button onclick="upgrade()">Explore Pro</button></div>
+  <div class="pricecard pro"><span class="tag">PRO</span><h3>THE REVAMP</h3><div class="price">$19<span> / month · concept price</span></div><ul><li>✓ Full website audit report</li><li>✓ Personalized improvement plan</li><li>✓ Rewritten headlines and CTAs</li><li>✓ Multiple website scans</li><li>✓ Save and compare reports</li></ul><button onclick="document.querySelector('#pro-preview').scrollIntoView({behavior:'smooth'})">Preview Pro</button></div>
  </div>
 </section>
 </main>
