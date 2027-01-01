@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roast & Revamp — Your website deserves an honest review.</title>
+<link rel="stylesheet" href="rr-shared.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><div class="brandmark">R</div> roast & revamp</div>
+  <nav class="nav"><a href="how-it-works.html">How it works</a><a href="#demo">Try the demo</a><a href="pricing.html">Pricing</a><a href="faq.html">FAQ</a><button class="navbtn" onclick="document.querySelector('#demo').scrollIntoView({behavior:'smooth'})">Try a roast ↗</button><button class="theme-toggle" id="themeToggle" aria-label="Switch to dark mode" title="Switch to dark mode" onclick="toggleTheme()"><span id="themeIcon">☾</span></button></nav>
+</header>
+<main>
+<section class="hero">
+ <div>
+  <div class="eyebrow"><span class="dot"></span> THE WEBSITE REALITY CHECK · WITH A LITTLE ATTITUDE</div>
+  <h1>Your website.<br>Our <em>honest</em> opinion.</h1>
+  <p>Get a brutally honest website review, find out what's confusing your customers, and see exactly what to improve. A little roast. A whole lot of revamp.</p>
+  <div class="urlbox"><input id="heroUrl" placeholder="Enter your website URL" value="yourbusiness.com"><button class="primary" onclick="startDemo()">Roast my site ↗</button></div>
+  <div class="tiny">No judgement. Okay, maybe a little. This preview uses sample demo data.</div>
+ </div>
+ <div class="heroart">
+  <div class="orbit"></div>
+  <div class="reportcard">
+   <div class="reporttop"><b>ROAST REPORT / #0084</b><span class="mini-pill">NEEDS SOME LOVE</span></div>
+   <div class="scoreline"><div class="score"><b>38</b></div><div class="scoretext"><strong>It's not looking good.</strong><span>But we've seen worse. Barely.</span></div></div>
+   <div class="issue"><i>✳</i><div><b>Your headline says... nothing.</b><small>Visitors can't tell what you actually do.</small></div></div>
+   <div class="issue"><i>↗</i><div><b>Where's the next step?</b><small>Your call-to-action is playing hide and seek.</small></div></div>
+   <div class="issue"><i>▣</i><div><b>Mobile needs attention.</b><small>Buttons and text are fighting for space.</small></div></div>
+  </div>
+  <div class="floating">HONESTY LEVEL: 100%</div>
+  <div class="floating2">✦ Your glow-up starts here</div>
+ </div>
+</section>
+<section class="section" id="demo">
+ <div class="sectionhead"><div><div class="eyebrow">PLAY WITH THE PRODUCT</div><h2>A little roast. A genuinely useful fix.</h2><p>Play with a sample report. Change the business and see how the experience responds.</p></div></div>
+ <div class="demo">
+  <div class="demohead"><h3>The roast room</h3><span>LIVE PLAYGROUND · SAMPLE RESULTS</span></div>
+  <div class="demo-grid">
+   <div class="panel">
+    <label>Website / business name</label><input id="siteName" value="Sunny Side Landscaping">
+    <div class="fields" style="margin-top:13px">
+     <div><label>Industry</label><select id="industry"><option>Landscaping</option><option>Plumbing</option><option>Beauty salon</option><option>Restaurant</option><option>Cleaning service</option><option>Photography</option><option>Other small business</option></select></div>
+     <div><label>Website vibe</label><select id="vibe"><option value="rough">A little outdated</option><option value="messy">Confusing and cluttered</option><option value="okay">Pretty decent, needs polish</option><option value="great">Already looking good</option></select></div>
+    </div>
+    <div class="roast-control"><div class="roast-control-top"><label for="roastLevel">Roast intensity</label><strong id="roastLevelLabel">Spicy · 65%</strong></div><input id="roastLevel" class="roast-slider" type="range" min="0" max="100" value="65" oninput="updateRoastLevel(this.value)"><div class="slider-ends"><span>Gentle feedback</span><span>Absolutely ruthless</span></div></div><div class="runrow"><small>This is a sample scenario — not a real audit.</small><button class="limebtn" onclick="runRoast()">Roast this website ↗</button></div>
+   </div>
+   <div class="panel">
+    <label>What the product checks</label>
+    <div class="issue"><i>01</i><div><b>First impression & design</b><small>Visual hierarchy, consistency, readability</small></div></div>
+    <div class="issue"><i>02</i><div><b>Message clarity</b><small>Can visitors understand the offer?</small></div></div>
+    <div class="issue"><i>03</i><div><b>Trust & credibility</b><small>Reviews, contact details, reassurance</small></div></div>
+    <div class="issue"><i>04</i><div><b>Conversion experience</b><small>Calls to action and next steps</small></div></div>
+   </div>
+  </div>
+  <div class="results" id="results">
+   <div class="resulttop"><div><small id="resultName">SUNNY SIDE LANDSCAPING</small><div style="font:600 16px 'Space Grotesk';margin-top:4px">Your roast is ready.</div></div><strong id="overall">38/100</strong></div>
+   <div class="roastquote" id="roastText">"Your homepage is making customers work harder than your actual landscaping crew."</div>
+   <div class="resultmetrics" id="metrics"></div>
+   <div class="paywall">
+    <div class="blurred"><h4>Your personalized revamp plan</h4><p>Here are the exact changes we'd make to turn more visitors into customers.</p><ul><li>Rewrite your homepage headline and subheading.</li><li>Move your primary quote button above the fold.</li><li>Add trust signals near your service descriptions.</li><li>Improve mobile spacing and navigation.</li></ul></div>
+    <div class="paywallcover"><b>Want the actual fix?</b><span>Unlock your full report, rewritten copy, and prioritized action plan.</span><button class="darkbtn" onclick="upgrade()">Unlock the full revamp →</button></div>
+   </div>
+  </div>
+ </div>
+</section>
+<section class="section" id="how">
+ <div class="sectionhead"><div><div class="eyebrow">LESS ROASTING, MORE REVAMPING</div><h2>A good laugh gets attention. A better website gets results.</h2><p>Every roast should lead to practical improvements, not just a bad score.</p></div></div>
+ <div class="features">
+  <div class="feature"><div class="ico">◎</div><h3>Get your reality check</h3><p>See a clear score across design, clarity, trust, and conversion experience.</p></div>
+  <div class="feature"><div class="ico">✳</div><h3>Understand the roast</h3><p>Get plain-English explanations of what's confusing or costing your site opportunities.</p></div>
+  <div class="feature"><div class="ico">↗</div><h3>Make the glow-up</h3><p>Unlock actionable recommendations and improved homepage copy you can actually use.</p></div>
+ </div>
+</section>
+<section class="section" id="pricing">
+ <div class="sectionhead"><div><div class="eyebrow">SIMPLE, NO SURPRISES</div><h2>Get roasted. Leave with a game plan.</h2><p>Proposed concept pricing. Payment isn't connected in this demo.</p></div></div>
+ <div class="pricing">
+  <div class="pricecard"><h3>THE ROAST</h3><div class="price">Free</div><ul><li>✓ Basic website score</li><li>✓ Score breakdown</li><li>✓ A few honest observations</li><li>✓ Preview of your revamp plan</li></ul><button onclick="document.querySelector('#demo').scrollIntoView({behavior:'smooth'})">Try the free roast</button></div>
+  <div class="pricecard pro"><span class="tag">PRO</span><h3>THE REVAMP</h3><div class="price">$19<span> / month · concept price</span></div><ul><li>✓ Full website audit report</li><li>✓ Personalized improvement plan</li><li>✓ Rewritten headlines and CTAs</li><li>✓ Multiple website scans</li><li>✓ Save and compare reports</li></ul><button onclick="upgrade()">Explore Pro</button></div>
+ </div>
+</section>
+</main>
+<footer class="footer">© 2027 Roast & Revamp · A website concept preview, not a live auditing or payment service.</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+let roastIntensity = 65;
+function startDemo(){const v=document.getElementById('heroUrl').value.trim();if(!v){toast('Enter a website or business name first.');return;}document.getElementById('siteName').value=v.replace(/^https?:\/\//,'').replace(/\/.*$/,'');document.querySelector('#demo').scrollIntoView({behavior:'smooth'});setTimeout(runRoast,450)}
+function updateRoastLevel(value){roastIntensity=Number(value);const label=roastIntensity<25?'Kind but honest':roastIntensity<50?'A little spicy':roastIntensity<75?'Spicy':'Absolutely ruthless';document.getElementById('roastLevelLabel').textContent=`${label} · ${roastIntensity}%`;}
+function runRoast(){const name=document.getElementById('siteName').value.trim()||'Your business';const industry=document.getElementById('industry').value;const vibe=document.getElementById('vibe').value;const scores={rough:[38,[42,51,29,34]],messy:[31,[28,39,33,24]],okay:[68,[72,70,64,65]],great:[87,[88,90,82,86]]};let [base,vals]=scores[vibe];const intensity=roastIntensity/100;const total=Math.max(5,Math.min(99,Math.round(100-(100-base)*(.45+intensity*.55))));vals=vals.map(v=>Math.max(5,Math.min(99,Math.round(100-(100-v)*(.45+intensity*.55)))));const gentle={rough:`“${name} has a few things to tidy up. A clearer first impression would help visitors feel confident.”`,messy:`“${name} has a lot going on. Let's make the next step easier to spot.”`,okay:`“${name} is in a pretty good place. A little polish could make the experience feel more intentional.”`,great:`“${name} is looking good. We're in fine-tuning territory now.”`};const spicy={rough:`“${name} has potential. Its website, however, appears to have taken an extended vacation.”`,messy:`“${name} makes ${industry.toLowerCase()} look complicated. Visitors shouldn't need a map and a snack break to figure out what to click.”`,okay:`“${name} is doing alright. But ‘alright’ isn't exactly a conversion strategy.”`,great:`“Honestly? ${name} is looking pretty good. We're nitpicking now—but there's still room to polish.”`};const savage={rough:`“${name}'s website is giving ‘we'll update it next weekend’... and that weekend was three years ago.”`,messy:`“${name} has turned a simple website visit into an escape room. The customers are not here for puzzles.”`,okay:`“${name} is one decent redesign away from being impressive. Right now it's leaving money on the table in a very polite way.”`,great:`“We tried to find something to roast. The website fought back. Still, there are a few pixels we would put on notice.”`};const set=roastIntensity<25?gentle:roastIntensity<70?spicy:savage;document.getElementById('resultName').textContent=name.toUpperCase();document.getElementById('overall').textContent=total+'/100';document.getElementById('roastText').textContent=set[vibe];const labels=['Design','Clarity','Trust','Conversion'];document.getElementById('metrics').innerHTML=labels.map((l,i)=>`<div class="metric" style="--i:${i}"><small>${l}</small><b>${vals[i]}</b></div>`).join('');const r=document.getElementById('results');r.classList.remove('show');void r.offsetWidth;r.classList.add('show');r.scrollIntoView({behavior:'smooth',block:'nearest'});}
+function toggleTheme(){const dark=document.body.classList.toggle('dark-mode');document.getElementById('themeIcon').textContent=dark?'☀':'☾';const b=document.getElementById('themeToggle');b.setAttribute('aria-label',dark?'Switch to light mode':'Switch to dark mode');b.title=dark?'Switch to light mode':'Switch to dark mode';try{localStorage.setItem('rr-theme',dark?'dark':'light')}catch(e){}}
+function upgrade(){window.location.href='checkout.html'}
+function toast(t){const el=document.getElementById('toast');el.textContent=t;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2600)}
+(function(){try{if(localStorage.getItem('rr-theme')==='dark'){document.body.classList.add('dark-mode');document.getElementById('themeIcon').textContent='☀';document.getElementById('themeToggle').setAttribute('aria-label','Switch to light mode');}}catch(e){}const items=document.querySelectorAll('.section,.heroart,.reportcard,.feature,.pricecard');items.forEach(el=>el.classList.add('reveal'));if('IntersectionObserver' in window){const io=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');io.unobserve(entry.target)}}),{threshold:.08});items.forEach(el=>io.observe(el))}else{items.forEach(el=>el.classList.add('visible'))}})();
+</script>
+</body>
+</html>
